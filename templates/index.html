@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobShield - Fake Job Detection System</title>
+    
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🛡️ JobShield</h1>
+            <h2>Fake Job Detection System</h2>
+            <a href="/history">View History</a>
+            <p>Check whether a job offer looks suspicious or safe.</p>
+        </div>
+
+        <div class="form-box">
+
+            <form action="/check" method="POST">
+
+                <label>Job Title</label>
+                <input
+                    type="text"
+                    name="job_title"
+                    placeholder="Enter Job Title"
+                    required
+                >
+
+                <label>Company Name</label>
+                <input
+                    type="text"
+                    name="company_name"
+                    placeholder="Enter Company Name"
+                    required
+                >
+
+                <label>Job Description</label>
+                <textarea
+                    name="description"
+                    rows="6"
+                    placeholder="Enter Job Description"
+                    required
+                ></textarea>
+
+                <button type="submit">Check Job</button>
+
+            </form>
+
+            {% if error %}
+                <div class="error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            {% if status %}
+                <div class="result">
+
+                    <h2>Job Analysis Result</h2>
+
+                    <p>
+                        <strong>Job Title:</strong>
+                        {{ job_title }}
+                    </p>
+
+                    <p>
+                        <strong>Company Name:</strong>
+                        {{ company_name }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ status }}
+                    </p>
+
+                    <p>
+                        <strong>Risk Score:</strong>
+                        {{ score }}%
+                    </p>
+
+                    <h3>Reasons:</h3>
+
+                    {% if reasons %}
+                        <ul>
+                            {% for reason in reasons %}
+                                <li>{{ reason }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No suspicious keywords detected.</p>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+
+        </div>
+
+        <footer>
+            <p>© 2026 JobShield | Fake Job Detection System</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

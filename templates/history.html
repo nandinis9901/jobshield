@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JobShield - History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div style="background: white; color: #222; padding: 20px; border-radius: 15px; width: 90%; max-width: 700px; margin: 20px auto;">
+        <h1>History</h1>
+        <a href="/" style="color: blue;">Go to Home</a>
+
+        {% for record in records %}
+        <div style="border: 1px solid #ccc; padding: 15px; margin-top: 15px; border-radius: 10px; overflow-wrap: anywhere;">
+            <p style="color: #222;"><b>Description:</b> {{ record[1] }}</p>
+            <p style="color: #222;"><b>Status:</b> {{ record[2] }}</p>
+            <p style="color: #222;"><b>Risk Score:</b> {{ record[3] }}</p>
+            <p style="color: #222;"><b>Reasons:</b> {{ record[4] or "No suspicious keywords detected." }}</p>
+            <p style="color: #222;"><b>Date (UTC):</b> {{ record[5] }}</p>
+        </div>
+        {% else %}
+        <p style="color: #222;">No history found.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
