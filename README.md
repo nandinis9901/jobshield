@@ -3,23 +3,34 @@
 JobShield is a fake job and internship detection system.
 
 ## What it does
+
 - You paste a job or internship message
 - It checks for scam signs like fee requests and OTP requests
-- It shows a risk level and the reasons
-- It saves every check in a database
+- It shows a risk score, a risk level and the reasons
+- It saves past checks on a History page
 
-## Tech used
+## Built with
+
 - Python
 - Flask
-- SQLite
 - HTML and CSS
+- SQLite database
 
 ## How to run
-1. Install Flask: `python -m pip install flask`
-2. Run: `python app.py`
-3. Open: http://127.0.0.1:5000
 
-## Next steps
-- Add a History page
-- Train an AI model with scikit-learn
-- Deploy online
+1. Install Flask:
+   pip install flask
+2. Start the app:
+   python app.py
+3. Open this link in your browser:
+   http://127.0.0.1:5000
+
+## Risk levels
+
+- Looks Safe
+- Needs Review
+- Suspicious Job
+
+## Author
+
+Made by Nandini
