@@ -31,6 +31,6 @@ JobShield is a fake job and internship detection system.
 - Needs Review
 - Suspicious Job
 
-## Author
+## Authorgi
 
 Made by Nandini
