@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 from database import create_database, save_job_check, get_all_job_checks
+from ai_model import ai_predict
 
 app = Flask(__name__)
 
@@ -66,8 +67,12 @@ def check_job():
             error="Please enter job description."
         )
 
-    # Detect suspicious job
+    # Detect suspicious job (rule based)
     status, score, reasons = detect_job(description)
+
+    # AI prediction
+    ai_percent, ai_level = ai_predict(job_title, company_name, description)
+    ai_percent = float(ai_percent)
 
     # Convert reasons into text for database
     reasons_text = ", ".join(reasons)
@@ -88,14 +93,18 @@ def check_job():
         description=description,
         status=status,
         score=score,
-        reasons=reasons
+        reasons=reasons,
+        ai_percent=ai_percent,
+        ai_level=ai_level
     )
+
 
 # History page
 @app.route("/history")
 def history():
     records = get_all_job_checks()
     return render_template("history.html", records=records)
+
 
 # Run application
 if __name__ == "__main__":
