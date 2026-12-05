@@ -25,7 +25,13 @@ def detect_job(description):
         "advance payment",
         "earn money",
         "limited vacancies",
-        "personal details"
+        "personal details",
+        "whatsapp only",
+        "send otp",
+        "bank details",
+        "gmail.com",
+        "yahoo.com",
+        "per day"
     ]
 
     reasons = []

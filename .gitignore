@@ -1,3 +1,4 @@
+fake_job_postings.csv
 .env
 *.db
 *.sqlite
